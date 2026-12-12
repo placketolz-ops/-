@@ -1,0 +1,21 @@
+{
+  "name": "نور | مساحة للطمأنينة",
+  "short_name": "نور",
+  "description": "القرآن والأذكار والأحاديث ومواقيت الصلاة",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071b20",
+  "theme_color": "#09252a",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/icons/noor.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

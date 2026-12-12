@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09252a">
+  <meta name="description" content="نور — القرآن الكريم، الأذكار، الأحاديث، مواقيت الصلاة والقبلة في مكان واحد.">
+  <title>نور | مساحة للطمأنينة</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/noor.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="نور، الصفحة الرئيسية"><span class="brand-logo">ن</span><span>نور</span></a>
+  <div class="top-actions">
+    <span id="networkStatus" class="network-status">جارٍ التحقق من الاتصال</span>
+    <button id="themeToggle" class="icon-button" title="تغيير المظهر" aria-label="تغيير المظهر">◐</button>
+    <button id="menuToggle" class="icon-button mobile-menu" title="القائمة" aria-label="القائمة">☰</button>
+  </div>
+</header>
+
+<main id="home" class="page-shell">
+  <section class="hero">
+    <div class="hero-ornament" aria-hidden="true">۞</div>
+    <div class="hero-content">
+      <p class="eyebrow">مساحة يومية للذكر والتدبّر</p>
+      <h1>اجعل لقلبك<br><span>نصيبًا من النور.</span></h1>
+      <p class="hero-description">قرآن كريم، وأذكار، وأحاديث، وأدوات تعينك على تنظيم يومك وعبادتك؛ بتجربة عربية هادئة.</p>
+      <div class="hero-buttons"><a class="button button-gold" href="#quran">ابدأ القراءة <span>←</span></a><a class="button button-ghost" href="#prayer">مواقيت الصلاة</a></div>
+      <div class="hero-meta"><span>✦ واجهة عربية</span><span>✦ حفظ تقدمك</span><span>✦ دعم الاستخدام دون اتصال للمحتوى المحفوظ</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="daily">
+    <div class="section-title"><div><p class="eyebrow">يومك مع نور</p><h2>نظرة سريعة</h2></div><span class="muted" id="todayDate"></span></div>
+    <div class="quick-grid">
+      <article class="quick-card prayer-highlight"><div class="card-topline"><span>الصلاة القادمة</span><span class="mini-icon">⌖</span></div><h3 id="nextPrayerName">اضبط مدينتك</h3><p id="nextPrayerTime">لإظهار المواقيت الدقيقة</p><div class="countdown" id="prayerCountdown">—</div><button class="link-button" data-go="prayer">إعداد المواقيت ←</button></article>
+      <article class="quick-card"><div class="card-topline"><span>آية اليوم</span><span class="mini-icon">۞</span></div><p class="daily-verse" id="dailyVerse">إِنَّ مَعَ الْعُسْرِ يُسْرًا</p><small id="dailyVerseRef">سورة الشرح · ٦</small></article>
+      <article class="quick-card"><div class="card-topline"><span>وردك اليوم</span><span class="mini-icon">◉</span></div><h3 id="dailyProgress">ابدأ وردك</h3><p>تابع قراءتك وأذكارك من مكان واحد.</p><button class="link-button" data-go="quran">متابعة القراءة ←</button></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><div><p class="eyebrow">اكتشف</p><h2>أبواب الخير</h2></div><span class="muted">اختر ما تحتاجه الآن</span></div>
+    <div class="feature-grid">
+      <a class="feature-card" href="#quran"><span class="feature-icon">۞</span><h3>القرآن الكريم</h3><p>السور والأجزاء والبحث والتلاوة.</p><span class="card-arrow">←</span></a>
+      <a class="feature-card" href="#adhkar"><span class="feature-icon">◉</span><h3>الأذكار والتسبيح</h3><p>أذكار يومية وعداد قابل للتخصيص.</p><span class="card-arrow">←</span></a>
+      <a class="feature-card" href="#hadith"><span class="feature-icon">❖</span><h3>الأحاديث النبوية</h3><p>مصادر الصحيحين والبحث في المكتبة.</p><span class="card-arrow">←</span></a>
+      <a class="feature-card" href="#prayer"><span class="feature-icon">⌖</span><h3>الصلاة والقبلة</h3><p>المواقيت واتجاه القبلة.</p><span class="card-arrow">←</span></a>
+      <a class="feature-card" href="#learn"><span class="feature-icon">▤</span><h3>تعلم العبادات</h3><p>دروس منظمة ومبسطة.</p><span class="card-arrow">←</span></a>
+      <a class="feature-card" href="#settings"><span class="feature-icon">⚙</span><h3>الإعدادات</h3><p>خصص تجربتك وبياناتك.</p><span class="card-arrow">←</span></a>
+    </div>
+  </section>
+
+  <section class="section" id="quran">
+    <div class="section-title"><div><p class="eyebrow">كلام الله</p><h2>القرآن الكريم</h2></div><span class="status-chip" id="quranStatus">جاهز للتحميل</span></div>
+    <div class="panel quran-panel">
+      <div class="quran-toolbar">
+        <label>السورة<select id="surahSelect"><option value="">تحميل قائمة السور…</option></select></label>
+        <label>القارئ<select id="reciterSelect"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد – مرتل</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.minshawi">محمد صديق المنشاوي</option><option value="ar.mahermuaiqly">ماهر المعيقلي</option><option value="ar.saoodshuraym">سعود الشريم</option><option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option></select></label>
+        <label class="search-label">بحث في الآيات<input id="quranSearch" type="search" placeholder="اكتب كلمة للبحث"></label>
+      </div>
+      <div class="quran-reader-head"><span id="surahName">القرآن الكريم</span><span id="surahInfo">اختر سورة للبدء</span></div>
+      <div id="ayahList" class="ayah-list"><div class="empty-state">اتصل بالإنترنت لتحميل النص القرآني المعتمد أول مرة. بعد تحميله سيُحفظ على جهازك للرجوع إليه.</div></div>
+      <div class="audio-player">
+        <div class="audio-label"><span class="mini-icon">♫</span><div><strong id="audioTitle">تلاوة القرآن الكريم</strong><small id="audioSubtitle">اختر سورة ثم اضغط تشغيل</small></div></div>
+        <audio id="quranAudio" controls preload="none"></audio>
+      </div>
+      <div class="panel-actions"><button class="button button-ghost" id="saveBookmark">حفظ موضع القراءة</button><button class="button button-ghost" id="resumeBookmark">متابعة آخر قراءة</button><button class="button button-ghost" id="downloadSurah">حفظ بيانات السورة</button></div>
+      <p class="fine-print">يتم جلب النص والتلاوات من واجهة AlQuran Cloud عند الاتصال. توافر التسجيلات وحقوق إعادة توزيعها يخضعان لمصدرها؛ المشغل هنا يبث التلاوة ولا يضمّن ملفات صوتية ضخمة داخل حزمة الموقع.</p>
+    </div>
+  </section>
+
+  <section class="section" id="adhkar">
+    <div class="section-title"><div><p class="eyebrow">طمأنينة القلب</p><h2>الأذكار والتسبيح</h2></div><span class="status-chip">يحفظ على جهازك</span></div>
+    <div class="two-column">
+      <div class="panel">
+        <div class="panel-heading"><h3>مكتبة الأذكار</h3><select id="dhikrCategory"><option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="after">أذكار بعد الصلاة</option><option value="sleep">أذكار النوم</option><option value="general">أذكار متنوعة</option></select></div>
+        <div id="dhikrList" class="dhikr-list"></div>
+        <p class="fine-print">تُعرض الأذكار مع عدد التكرار عند توفره. راجع النصوص والمصادر قبل اعتماد أي مجموعة للنشر العام.</p>
+      </div>
+      <div class="panel tasbeeh-panel">
+        <p class="eyebrow">عداد التسبيح</p><h3 id="currentDhikr">سُبْحَانَ اللَّهِ</h3>
+        <div class="counter" id="tasbeehCount">٠</div>
+        <button class="count-button" id="tasbeehButton">سَبِّحْ</button>
+        <div class="counter-actions"><button class="link-button" id="resetTasbeeh">إعادة العداد</button><button class="link-button" id="changeDhikr">تغيير الذكر</button></div>
+        <div class="custom-dhikr"><input id="customDhikrInput" placeholder="اكتب ذكرًا خاصًا"><button class="button button-ghost" id="addCustomDhikr">إضافة</button></div>
+        <div id="customDhikrList" class="custom-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hadith">
+    <div class="section-title"><div><p class="eyebrow">من السنة النبوية</p><h2>مكتبة الأحاديث</h2></div><span class="status-chip">البخاري ومسلم</span></div>
+    <div class="panel">
+      <div class="hadith-toolbar"><input id="hadithSearch" type="search" placeholder="ابحث في الأحاديث المتاحة"><select id="hadithBook"><option value="all">كل المصادر</option><option value="bukhari">صحيح البخاري</option><option value="muslim">صحيح مسلم</option></select><button class="button button-ghost" id="searchHadith">بحث</button></div>
+      <div id="hadithResults"><article class="hadith-card"><span class="quote-mark">”</span><p>إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى.</p><small>صحيح البخاري · حديث ١</small></article></div>
+      <p class="fine-print">هذه النسخة لا تدّعي تضمين كامل الصحيحين. لا بد من إضافة قاعدة بيانات مرخصة وموثقة للأحاديث كاملة مع أرقامها وأبوابها قبل اعتبار المكتبة مكتملة.</p>
+    </div>
+  </section>
+
+  <section class="section" id="prayer">
+    <div class="section-title"><div><p class="eyebrow">على موعد مع الصلاة</p><h2>مواقيت الصلاة والقبلة</h2></div><span class="status-chip">حسب المدينة</span></div>
+    <div class="two-column">
+      <div class="panel">
+        <h3>مواقيت الصلاة</h3>
+        <div class="location-row"><input id="cityInput" value="Al Mansurah" placeholder="اكتب المدينة بالإنجليزية أو العربية"><button class="button button-gold" id="loadPrayer">تحديث</button></div>
+        <p class="fine-print">يمكنك استخدام الموقع الجغرافي بموافقتك أو كتابة المدينة يدويًا. المواقيت تعتمد على خدمة AlAdhan وتتطلب اتصالًا بالإنترنت عند التحديث.</p>
+        <div id="prayerTimes" class="prayer-times"><div class="empty-state">اضغط تحديث لجلب المواقيت.</div></div>
+      </div>
+      <div class="panel qibla-panel">
+        <h3>اتجاه القبلة</h3>
+        <p class="muted">احصل على اتجاه القبلة التقريبي من موقعك الجغرافي.</p>
+        <div class="compass" id="qiblaCompass"><div class="compass-n">ش</div><div class="compass-needle">▲</div><div class="compass-center">الكعبة</div></div>
+        <div class="qibla-result" id="qiblaResult">لم يتم تحديد الاتجاه بعد</div>
+        <button class="button button-ghost" id="findQibla">تحديد اتجاه القبلة</button>
+        <p class="fine-print">تعتمد دقة البوصلة على مستشعرات الهاتف ومعايرتها، وقد لا تتوفر في كل الأجهزة أو المتصفحات.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="learn">
+    <div class="section-title"><div><p class="eyebrow">تعلم وتفقّه</p><h2>دليل العبادات</h2></div></div>
+    <div class="learning-grid" id="learningGrid">
+      <article class="lesson-card"><span>01</span><h3>صفة الوضوء</h3><p>تعرف على خطوات الوضوء وأهم أحكامه من مصادر موثوقة.</p><button class="link-button" data-lesson="wudu">قراءة الدرس ←</button></article>
+      <article class="lesson-card"><span>02</span><h3>صفة الصلاة</h3><p>تعرف على أركان الصلاة وواجباتها وسننها.</p><button class="link-button" data-lesson="prayer">قراءة الدرس ←</button></article>
+      <article class="lesson-card"><span>03</span><h3>أركان الإسلام</h3><p>مدخل موجز إلى أركان الإسلام الخمسة.</p><button class="link-button" data-lesson="islam">قراءة الدرس ←</button></article>
+      <article class="lesson-card"><span>04</span><h3>السيرة النبوية</h3><p>محطات من سيرة النبي ﷺ بترتيب واضح.</p><button class="link-button" data-lesson="seerah">قراءة الدرس ←</button></article>
+    </div>
+    <div id="lessonDetail" class="panel lesson-detail" hidden></div>
+  </section>
+
+  <section class="section" id="settings">
+    <div class="section-title"><div><p class="eyebrow">تجربتك كما تحب</p><h2>الإعدادات</h2></div></div>
+    <div class="panel settings-panel">
+      <label class="setting-row"><span><strong>المظهر</strong><small>التبديل بين الوضع الليلي والنهاري</small></span><button class="button button-ghost" id="settingsTheme">تغيير المظهر</button></label>
+      <label class="setting-row"><span><strong>المدينة</strong><small>المدينة المستخدمة لمواقيت الصلاة</small></span><input id="settingsCity" placeholder="اسم المدينة"></label>
+      <label class="setting-row"><span><strong>التنبيهات</strong><small>طلب إذن المتصفح للتنبيهات المدعومة</small></span><button class="button button-ghost" id="enableNotifications">تفعيل التنبيهات</button></label>
+      <label class="setting-row"><span><strong>البيانات المحلية</strong><small>حذف التفضيلات والعدادات المحفوظة على هذا الجهاز</small></span><button class="button button-danger" id="clearData">مسح بياناتي</button></label>
+      <p id="settingsMessage" class="fine-print" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="footer-brand">نور</div><p>مساحة بسيطة للقرآن والذكر والتعلّم.</p><p class="copyright">مع تحيات صانع الموقع عمر الوكيل ❤ صنع بكل حب لخدمة المسلمين</p><small>نور — الموقع الإلكتروني</small></footer>
+
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <a href="#home"><b>⌂</b><span>الرئيسية</span></a><a href="#quran"><b>۞</b><span>القرآن</span></a><a href="#adhkar"><b>◉</b><span>الأذكار</span></a><a href="#hadith"><b>❖</b><span>الأحاديث</span></a><a href="#prayer"><b>⌖</b><span>الصلاة</span></a>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+<script src="js/quran.js"></script>
+<script src="js/adhkar.js"></script>
+<script src="js/prayer.js"></script>
+<script src="js/lessons.js"></script>
+</body>
+</html>
